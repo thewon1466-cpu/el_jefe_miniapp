@@ -52,6 +52,8 @@
             --bg-dark: #08090a;
             --bg-card: #111317;
             --primary-neon: #c8ff2e;
+            --hot: #ff3d1f;
+            --hot-hi: #ff6a4d;
             --secondary-neon: #d9e3ee;
             --accent-purple: #9d7bff;
             --text-main: #f2f4f6;
@@ -236,8 +238,8 @@
             position: relative;
             margin: 14px;
             padding: 13px 16px;
-            background: var(--acid);
-            color: #06070a;
+            background: linear-gradient(135deg, var(--hot-hi), #e02b0f);
+            color: #0a0503;
             font-weight: 800;
             font-size: 12.5px;
             letter-spacing: 0.4px;
@@ -245,7 +247,7 @@
             border-radius: 3px;
             clip-path: polygon(0 0, 100% 0, 100% 72%, 96% 100%, 0 100%);
             overflow: hidden;
-            box-shadow: 0 6px 22px rgba(200, 255, 46, 0.16);
+            box-shadow: 0 6px 22px rgba(255, 61, 31, 0.3);
         }
 
         .promo-banner::after {
@@ -411,7 +413,7 @@
 
         .product-media {
             position: relative;
-            height: 128px;
+            aspect-ratio: 4 / 3;
             overflow: hidden;
             background: #1b1e23;
         }
@@ -420,14 +422,15 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             cursor: pointer;
             display: block;
             pointer-events: auto;
-            filter: blur(3.2px) saturate(1.1) contrast(1.05);
-            transform: scale(1.03);
         }
 
-        .product-card:nth-child(6n+1) .product-media { height: 198px; }
+        .product-card:nth-child(6n+1) .product-media { aspect-ratio: 16 / 9; }
+
+        .product-card:last-child .product-media { aspect-ratio: 16 / 9; }
 
         .product-card:nth-child(6n+1) .product-name { font-size: 19px; }
 
@@ -552,9 +555,9 @@
         .gram-quick-btn:active { transform: scale(0.94); }
 
         .gram-quick-btn.active {
-            background: var(--acid);
-            color: #06070a;
-            border-color: var(--acid);
+            background: var(--hot);
+            color: #0a0503;
+            border-color: var(--hot);
         }
 
         .price-tag {
@@ -564,10 +567,16 @@
             font-weight: 800;
             letter-spacing: 0.6px;
             text-align: center;
-            color: var(--acid);
-            background: rgba(200, 255, 46, 0.07);
-            border: 1px dashed rgba(200, 255, 46, 0.32);
+            color: var(--hot-hi);
+            background: rgba(255, 61, 31, 0.09);
+            border: 1px dashed rgba(255, 61, 31, 0.38);
             border-radius: 2px;
+            animation: hotPulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes hotPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 61, 31, 0); }
+            50% { box-shadow: 0 0 0 3px rgba(255, 61, 31, 0.14); }
         }
 
         /* ============ INFO ============ */
@@ -625,7 +634,7 @@
             border-radius: 3px;
             clip-path: polygon(0 0, 100% 0, 100% 70%, 97% 100%, 0 100%);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
-            box-shadow: 0 6px 22px rgba(200, 255, 46, 0.16);
+            box-shadow: 0 6px 22px rgba(255, 61, 31, 0.3);
         }
 
         .tg-link-btn:active {
@@ -897,10 +906,10 @@
             width: 100%;
             margin-top: 16px;
             padding: 15px;
-            background: var(--acid);
+            background: linear-gradient(135deg, var(--hot-hi), #e02b0f);
             border: none;
             border-radius: 3px;
-            color: #06070a;
+            color: #0a0503;
             font-weight: 800;
             font-size: 14px;
             letter-spacing: 1px;
@@ -908,6 +917,10 @@
             cursor: pointer;
             transition: all 0.15s ease;
             clip-path: polygon(0 0, 100% 0, 100% 72%, 97% 100%, 0 100%);
+        }
+
+        .card-pay-btn {
+            box-shadow: 0 6px 22px rgba(255, 61, 31, 0.3);
         }
 
         .card-pay-btn:active { transform: scale(0.985); }
@@ -1036,8 +1049,6 @@
             max-width: 100%;
             max-height: 80vh;
             object-fit: contain;
-            filter: blur(7px) saturate(1.06) contrast(1.03);
-            transform: scale(1.06);
         }
 
         .lightbox-close {
@@ -1161,17 +1172,17 @@
             width: 100%;
             margin-top: 18px;
             padding: 16px;
-            background: var(--acid);
+            background: linear-gradient(135deg, var(--hot-hi), #e02b0f);
             border: none;
             border-radius: 3px;
-            color: #06070a;
+            color: #0a0503;
             font-size: 14px;
             font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
             cursor: pointer;
             clip-path: polygon(0 0, 100% 0, 100% 74%, 96% 100%, 0 100%);
-            box-shadow: 0 8px 28px rgba(200, 255, 46, 0.2);
+            box-shadow: 0 8px 28px rgba(255, 61, 31, 0.3);
             transition: transform 0.15s ease;
         }
 
@@ -1196,11 +1207,11 @@
         }
 
         .discount-row {
-            background: rgba(200, 255, 46, 0.07);
-            border: 1px dashed rgba(200, 255, 46, 0.4);
+            background: rgba(255, 61, 31, 0.08);
+            border: 1px dashed rgba(255, 61, 31, 0.42);
         }
 
-        .discount-row span { color: var(--acid); font-weight: 800; }
+        .discount-row span { color: var(--hot-hi); font-weight: 800; }
 
         .shipping-row {
             background: var(--bg-2);
@@ -1233,7 +1244,7 @@
             font-family: 'Anton', 'Arial Narrow', sans-serif;
             font-size: 26px;
             letter-spacing: 0.5px;
-            color: var(--acid);
+            color: var(--hot-hi);
             margin-left: 8px;
         }
 
@@ -1361,8 +1372,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--acid);
-            color: #06070a;
+            background: var(--hot);
+            color: #0a0503;
             border-radius: 9px;
             font-size: 10px;
             font-weight: 800;
@@ -1472,9 +1483,38 @@
             animation: spin 0.85s linear infinite;
         }
 
+        @media (min-width: 760px) {
+            .app-view {
+                max-width: 1180px;
+                margin: 0 auto;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+
+            .product-card:nth-child(6n+1) {
+                grid-column: span 2;
+            }
+
+            .product-card:last-child {
+                grid-column: span 2;
+            }
+
+            .product-card:nth-child(6n+1) .product-media {
+                aspect-ratio: 16 / 9;
+            }
+
+            .product-card:nth-child(6n+1) .product-name {
+                font-size: 22px;
+            }
+        }
+
         @media (max-width: 380px) {
             .products-grid { grid-template-columns: 1fr; }
             .product-card:nth-child(6n+1) { grid-column: span 1; }
+            .product-card:last-child { grid-column: span 1; }
             .gram-quick-btn { padding: 4px 6px; font-size: 10px; }
             .brand-header h1 { font-size: 34px; }
         }
@@ -2288,38 +2328,38 @@
 
         // Products Data
         const productsData = [
-            { id: "f1", name: "Gelato", category: "flowers", price: 12, img: "https://i.imgur.com/GSeL6SZ.jpg", desc: "Premium Indoor • 27% THC • Sweet & Creamy", isGramAsset: true },
-            { id: "f2", name: "Runtz", category: "flowers", price: 12, img: "https://i.imgur.com/dHdgIK4.jpg", desc: "Premium Indoor • 26% THC • Fruity & Potent", isGramAsset: true },
-            { id: "f3", name: "Snow Cone", category: "flowers", price: 12, img: "https://i.imgur.com/FkxOkma.jpg", desc: "Premium Indoor • 25% THC • Frosty & Fresh", isGramAsset: true },
-            { id: "f4", name: "Purple Platinum", category: "flowers", price: 12, img: "https://i.imgur.com/I34SWCY.jpg", desc: "Premium Indoor • 28% THC • Grape & Berry", isGramAsset: true },
-            { id: "f5", name: "Moonrock", category: "flowers", price: 12, img: "https://i.imgur.com/uq57Q5R.jpg", desc: "Premium Indoor • 29% THC • Ultra Potent", isGramAsset: true },
-            { id: "f6", name: "Cookies", category: "flowers", price: 12, img: "https://i.imgur.com/eUUDbVv.jpg", desc: "Premium Indoor • 26% THC • Sweet & Earthy", isGramAsset: true },
-            { id: "f7", name: "Green Crack", category: "flowers", price: 12, img: "https://i.imgur.com/N9veHSX.jpg", desc: "Premium Indoor • 25% THC • Energetic", isGramAsset: true },
-            { id: "f8", name: "White Widow", category: "flowers", price: 12, img: "https://i.imgur.com/BwHfHbE.jpg", desc: "Premium Indoor • 26% THC • Classic", isGramAsset: true },
-            { id: "f9", name: "Lemon Cherry", category: "flowers", price: 12, img: "https://i.imgur.com/TwGSr4q.jpg", desc: "Premium Indoor • 27% THC • Citrus", isGramAsset: true },
-            { id: "f10", name: "Blue Dream", category: "flowers", price: 12, img: "https://i.imgur.com/QM2YT92.jpg", desc: "Premium Indoor • 25% THC • Berry", isGramAsset: true },
-            { id: "f11", name: "Northern Lights", category: "flowers", price: 12, img: "https://i.imgur.com/EOBnvh2.jpg", desc: "Premium Indoor • 26% THC • Spicy", isGramAsset: true },
-            { id: "f12", name: "Sour Diesel", category: "flowers", price: 12, img: "https://i.imgur.com/pS5sukI.jpg", desc: "Premium Indoor • 27% THC • Pungent", isGramAsset: true },
-            { id: "f13", name: "Rainbow Zaza", category: "flowers", price: 12, img: "https://i.imgur.com/Zi019co.jpg", desc: "Premium Indoor • 28% THC • Colorful", isGramAsset: true },
-            { id: "f14", name: "Bubblegum Gusher", category: "flowers", price: 12, img: "https://i.imgur.com/MhDwfmI.jpg", desc: "Premium Indoor • 26% THC • Candy", isGramAsset: true },
-            { id: "f15", name: "Premium Selection (Wholesale)", category: "flowers", price: 4000, img: "https://i.imgur.com/BtdgyqR.jpg", desc: "Starts at {kg} • Ask for Strain", isGramAsset: false, unit: "kg" },
-            { id: "h1", name: "Moroccan Dry", category: "hash", price: 10, img: "https://i.imgur.com/JazOzhP.jpg", desc: "Traditional Sift • 35% THC • Classic", isGramAsset: true },
-            { id: "h2", name: "Frozen Sift FB", category: "hash", price: 15, img: "https://i.imgur.com/ik7mUV1.jpg", desc: "Full Bubble • 50% THC • Melting", isGramAsset: true },
-            { id: "h3", name: "Premium Hash Selection", category: "hash", price: 10, img: "https://i.imgur.com/qRsKYsW.jpg", desc: "Various Imports • Ask stock", isGramAsset: true },
-            { id: "e1", name: "THC Edibles 40mg", category: "edibles", price: 40, img: "https://i.imgur.com/7ADKVgB.jpg", desc: "Lab-Dosed • 40mg THC total", isGramAsset: false },
-            { id: "e2", name: "THC Edibles 60mg", category: "edibles", price: 60, img: "https://i.imgur.com/5WGtdFe.jpg", desc: "High Potency • 60mg THC", isGramAsset: false },
-            { id: "v1", name: "Zkittlez Vape", category: "vapes", price: 65, img: "https://i.imgur.com/9g0YRHN.jpg", desc: "0.5ml • 85% THC • Premium", isGramAsset: false },
-            { id: "v2", name: "Runtz Vape", category: "vapes", price: 65, img: "https://i.imgur.com/apvap5v.jpg", desc: "0.5ml • 85% THC • Creamy", isGramAsset: false },
-            { id: "v3", name: "Blue Dream Vape", category: "vapes", price: 65, img: "https://i.imgur.com/ZGR6c0x.jpg", desc: "0.5ml • 85% THC • Smooth", isGramAsset: false },
-            { id: "v4", name: "Amnesia Vape", category: "vapes", price: 65, img: "https://i.imgur.com/1Ynle57.jpg", desc: "0.5ml • 85% THC • Pure", isGramAsset: false },
-            { id: "m1", name: "Golden Teacher", category: "mushrooms", price: 8, img: "https://i.imgur.com/YgLYT8t.jpg", desc: "Psilocybin • Dry • Potent", isGramAsset: true },
-            { id: "m2", name: "Purple Mystic", category: "mushrooms", price: 8, img: "https://i.imgur.com/mzoaONo.jpg", desc: "Psilocybin • High Quality", isGramAsset: true },
-            { id: "p1", name: "Standard Prerolls", category: "prerolls", price: 15, img: "https://i.imgur.com/7835lP2.jpg", desc: "Moon Rocket / Cali Woods", isGramAsset: false },
-            { id: "p2", name: "Baby Jeeter Infused", category: "prerolls", price: 30, img: "https://i.imgur.com/ZqGSpGM.jpg", desc: "Kief Infused • Premium", isGramAsset: false },
-            { id: "s1", name: "❄️ Cocaine Pure", category: "special", price: 80, img: "https://i.imgur.com/6sEzcSq.jpg", desc: "Pure Fishscale • Colombian 1g", isGramAsset: true },
-            { id: "s2", name: "🧪 LSD Liquid", category: "special", price: 90, img: "https://i.imgur.com/VXq51eZ.jpg", desc: "Liquid Dropper • 1ml • 200µg", isGramAsset: false },
-            { id: "s3", name: "💎 Crystal Meth", category: "special", price: 50, img: "https://i.imgur.com/qFNns3S.jpg", desc: "Glass Ice • Purity Tested 1g", isGramAsset: true },
-            { id: "s4", name: "💊 MDMA", category: "special", price: 60, img: "https://i.imgur.com/0U169zB.jpg", desc: "High Purity Dutch MDMA", isGramAsset: false }
+            { id: "f1", name: "Gelato", category: "flowers", price: 12, img: "https://files.catbox.moe/hxhewr.webp", desc: "Premium Indoor • 27% THC • Sweet & Creamy", isGramAsset: true },
+            { id: "f2", name: "Runtz", category: "flowers", price: 12, img: "https://files.catbox.moe/m1jdle.webp", desc: "Premium Indoor • 26% THC • Fruity & Potent", isGramAsset: true },
+            { id: "f3", name: "Snow Cone", category: "flowers", price: 12, img: "https://files.catbox.moe/xav6vb.webp", desc: "Premium Indoor • 25% THC • Frosty & Fresh", isGramAsset: true },
+            { id: "f4", name: "Purple Platinum", category: "flowers", price: 12, img: "https://files.catbox.moe/qnjcdr.webp", desc: "Premium Indoor • 28% THC • Grape & Berry", pos: "50% 38%", isGramAsset: true },
+            { id: "f5", name: "Moonrock", category: "flowers", price: 12, img: "https://files.catbox.moe/ptto34.webp", desc: "Premium Indoor • 29% THC • Ultra Potent", isGramAsset: true },
+            { id: "f6", name: "Cookies", category: "flowers", price: 12, img: "https://files.catbox.moe/cpq7vf.webp", desc: "Premium Indoor • 26% THC • Sweet & Earthy", isGramAsset: true },
+            { id: "f7", name: "Green Crack", category: "flowers", price: 12, img: "https://files.catbox.moe/sww6v7.webp", desc: "Premium Indoor • 25% THC • Energetic", isGramAsset: true },
+            { id: "f8", name: "White Widow", category: "flowers", price: 12, img: "https://files.catbox.moe/gw4wxi.webp", desc: "Premium Indoor • 26% THC • Classic", pos: "55% 0%", isGramAsset: true },
+            { id: "f9", name: "Lemon Cherry", category: "flowers", price: 12, img: "https://files.catbox.moe/5w6bnt.webp", desc: "Premium Indoor • 27% THC • Citrus", isGramAsset: true },
+            { id: "f10", name: "Blue Dream", category: "flowers", price: 12, img: "https://files.catbox.moe/ic0xxv.webp", desc: "Premium Indoor • 25% THC • Berry", isGramAsset: true },
+            { id: "f11", name: "Northern Lights", category: "flowers", price: 12, img: "https://files.catbox.moe/fmd1m3.webp", desc: "Premium Indoor • 26% THC • Spicy", pos: "68% 16%", isGramAsset: true },
+            { id: "f12", name: "Sour Diesel", category: "flowers", price: 12, img: "https://files.catbox.moe/okzku5.webp", desc: "Premium Indoor • 27% THC • Pungent", isGramAsset: true },
+            { id: "f13", name: "Rainbow Zaza", category: "flowers", price: 12, img: "https://files.catbox.moe/rleah8.webp", desc: "Premium Indoor • 28% THC • Colorful", isGramAsset: true },
+            { id: "f14", name: "Bubblegum Gusher", category: "flowers", price: 12, img: "https://files.catbox.moe/csf2br.webp", desc: "Premium Indoor • 26% THC • Candy", isGramAsset: true },
+            { id: "f15", name: "Premium Selection (Wholesale)", category: "flowers", price: 4000, img: "https://files.catbox.moe/fbagen.webp", desc: "Starts at {kg} • Ask for Strain", isGramAsset: false, unit: "kg" },
+            { id: "h1", name: "Moroccan Dry", category: "hash", price: 10, img: "https://files.catbox.moe/7qj3r7.webp", desc: "Traditional Sift • 35% THC • Classic", isGramAsset: true },
+            { id: "h2", name: "Frozen Sift FB", category: "hash", price: 15, img: "https://files.catbox.moe/ycvwr5.webp", desc: "Full Bubble • 50% THC • Melting", isGramAsset: true },
+            { id: "h3", name: "Premium Hash Selection", category: "hash", price: 10, img: "https://files.catbox.moe/tfw85r.webp", desc: "Various Imports • Ask stock", isGramAsset: true },
+            { id: "e1", name: "THC Edibles 40mg", category: "edibles", price: 40, img: "https://files.catbox.moe/hy6yoq.webp", desc: "Lab-Dosed • 40mg THC total", isGramAsset: false },
+            { id: "e2", name: "THC Edibles 60mg", category: "edibles", price: 60, img: "https://files.catbox.moe/7fhpic.webp", desc: "High Potency • 60mg THC", isGramAsset: false },
+            { id: "v1", name: "Zkittlez Vape", category: "vapes", price: 65, img: "https://files.catbox.moe/r2e7bu.webp", desc: "0.5ml • 85% THC • Premium", pos: "50% 22%", isGramAsset: false },
+            { id: "v2", name: "Runtz Vape", category: "vapes", price: 65, img: "https://files.catbox.moe/15fbs1.webp", desc: "0.5ml • 85% THC • Creamy", isGramAsset: false },
+            { id: "v3", name: "Blue Dream Vape", category: "vapes", price: 65, img: "https://files.catbox.moe/vjupfz.webp", desc: "0.5ml • 85% THC • Smooth", pos: "50% 50%", zoom: 3.1, isGramAsset: false },
+            { id: "v4", name: "Amnesia Vape", category: "vapes", price: 65, img: "https://files.catbox.moe/fw39l8.webp", desc: "0.5ml • 85% THC • Pure", pos: "50% 0%", isGramAsset: false },
+            { id: "m1", name: "Golden Teacher", category: "mushrooms", price: 8, img: "https://files.catbox.moe/gyag5w.webp", desc: "Psilocybin • Dry • Potent", isGramAsset: true },
+            { id: "m2", name: "Purple Mystic", category: "mushrooms", price: 8, img: "https://files.catbox.moe/1ueypv.webp", desc: "Psilocybin • High Quality", isGramAsset: true },
+            { id: "p1", name: "Standard Prerolls", category: "prerolls", price: 15, img: "https://files.catbox.moe/rac0yo.webp", desc: "Moon Rocket / Cali Woods", pos: "50% 45%", isGramAsset: false },
+            { id: "p2", name: "Baby Jeeter Infused", category: "prerolls", price: 30, img: "https://files.catbox.moe/s2ycwk.webp", desc: "Kief Infused • Premium", pos: "32% 45%", isGramAsset: false },
+            { id: "s1", name: "❄️ Cocaine Pure", category: "special", price: 80, img: "https://files.catbox.moe/yzw33l.webp", desc: "Pure Fishscale • Colombian 1g", isGramAsset: true },
+            { id: "s2", name: "🧪 LSD Liquid", category: "special", price: 90, img: "https://files.catbox.moe/kvxwaw.webp", desc: "Liquid Dropper • 1ml • 200µg", isGramAsset: false },
+            { id: "s3", name: "💎 Crystal Meth", category: "special", price: 50, img: "https://files.catbox.moe/q72b1q.webp", desc: "Glass Ice • Purity Tested 1g", isGramAsset: true },
+            { id: "s4", name: "💊 MDMA", category: "special", price: 60, img: "https://files.catbox.moe/pnm22c.webp", desc: "High Purity Dutch MDMA", pos: "50% 35%", isGramAsset: false }
         ];
 
         // Descrizioni localizzate (fallback: desc inglese del prodotto)
@@ -2792,7 +2832,7 @@
                 const card = document.createElement('div');
                 card.className = 'product-card';
                 card.innerHTML = `
-                    <div class="product-media"><img class="product-img" src="${p.img}" alt="${p.name}" onclick="openLightbox(this.src)" loading="lazy" draggable="false" referrerpolicy="no-referrer"></div>
+                    <div class="product-media"><img class="product-img" src="${p.img}" alt="${p.name}" onclick="openLightbox(this.src)" loading="lazy" draggable="false" referrerpolicy="no-referrer" style="${[p.pos ? `object-position:${p.pos}` : '', p.zoom ? `transform:scale(${p.zoom})` : ''].filter(Boolean).join(';')}"></div>
                     <div class="product-info">
                         <div class="product-name">${p.name}</div>
                         <div class="product-desc">${tDesc(p)}</div>
